@@ -72,7 +72,7 @@ export default async function ProductDetail({ slug }: { slug: string }) {
               <VariantAddToCart
                 product={cartProduct}
                 size="lg"
-                className="border-border bg-background text-foreground hover:bg-muted"
+                buttonVariant="outline"
               />
               <VariantBuyNow className="w-full" />
             </div>
@@ -85,7 +85,7 @@ export default async function ProductDetail({ slug }: { slug: string }) {
               <VariantAddToCart
                 product={cartProduct}
                 size="lg"
-                className="border-border bg-background text-foreground hover:bg-muted"
+                buttonVariant="outline"
               />
               <VariantBuyNow className="w-full" />
             </div>

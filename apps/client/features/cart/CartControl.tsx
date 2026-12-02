@@ -23,11 +23,13 @@ import type { CartItemVariant } from "@/features/cart/actions"
 export function CartControl({
   variant,
   size = "default",
+  buttonVariant = "default",
   className,
   testIdSuffix,
 }: {
   variant: CartItemVariant
   size?: "default" | "lg"
+  buttonVariant?: "default" | "outline"
   className?: string
   testIdSuffix?: string
 }) {
@@ -73,6 +75,7 @@ export function CartControl({
       {quantity === 0 ? (
         <Button
           type="button"
+          variant={buttonVariant}
           size={buttonSize}
           className={cn("w-full", className)}
           onClick={handleAdd}

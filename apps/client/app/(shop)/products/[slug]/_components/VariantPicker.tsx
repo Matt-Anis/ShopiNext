@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useState } from "react"
 import type { ReactNode } from "react"
 
 import { cn } from "@repo/ui/utils"
-import { Button, buttonVariants } from "@repo/ui/button"
+import { Button } from "@repo/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@repo/ui/tooltip"
 import { formatPrice } from "@/lib/utils"
 import { CartControl } from "@/features/cart/CartControl"
@@ -144,27 +144,26 @@ export function VariantOptionPills() {
               const isDisabled = status !== "available" && !isSelected
 
               const pillClassName = cn(
-                "h-auto min-h-11 max-w-full py-2 whitespace-normal",
+                "inline-flex min-h-11 max-w-full shrink-0 items-center justify-center rounded-[var(--button-radius,var(--radius-4xl))] border bg-clip-padding px-[var(--button-padding-x,0.75rem)] py-2 text-sm font-medium whitespace-normal transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30",
                 isSelected
-                  ? "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background"
-                  : "border-border bg-background text-foreground hover:border-foreground",
-                isDisabled &&
-                  "cursor-not-allowed text-muted-foreground line-through hover:border-border hover:bg-background hover:text-muted-foreground"
+                  ? "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background active:translate-y-px"
+                  : isDisabled
+                    ? "cursor-not-allowed border-border bg-background text-muted-foreground line-through"
+                    : "border-border bg-background text-foreground hover:border-foreground hover:bg-muted active:translate-y-px"
               )
 
               if (!isDisabled) {
                 return (
-                  <Button
+                  <button
                     key={value.id}
                     type="button"
-                    variant="outline"
                     onClick={() => select(option.id, value.id)}
                     aria-pressed={isSelected}
                     data-testid={pillTestId(option, value)}
                     className={pillClassName}
                   >
                     {value.value}
-                  </Button>
+                  </button>
                 )
               }
 
@@ -177,10 +176,7 @@ export function VariantOptionPills() {
                         aria-disabled="true"
                         tabIndex={0}
                         data-testid={pillTestId(option, value)}
-                        className={cn(
-                          buttonVariants({ variant: "outline" }),
-                          pillClassName
-                        )}
+                        className={pillClassName}
                       >
                         {value.value}
                       </span>
@@ -230,10 +226,12 @@ export function VariantPrice({ className }: { className?: string }) {
 export function VariantAddToCart({
   product,
   size = "default",
+  buttonVariant = "default",
   className,
 }: {
   product: CartItemVariant["product"]
   size?: "default" | "lg"
+  buttonVariant?: "default" | "outline"
   className?: string
 }) {
   const { matchedVariant, selectedLabel, options, testIdSuffix } =
@@ -244,6 +242,7 @@ export function VariantAddToCart({
     return (
       <Button
         type="button"
+        variant={buttonVariant}
         size={buttonSize}
         className={cn("w-full", className)}
         disabled
@@ -263,6 +262,7 @@ export function VariantAddToCart({
         product,
       }}
       size={size}
+      buttonVariant={buttonVariant}
       className={className}
       testIdSuffix={testIdSuffix}
     />
