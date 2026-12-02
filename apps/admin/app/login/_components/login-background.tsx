@@ -49,6 +49,19 @@ export function LoginBackground() {
 
   const palette = resolvedTheme === "dark" ? DARK_PALETTE : LIGHT_PALETTE
 
+  if (prefersReducedMotion) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundColor: palette.colorBack,
+          backgroundImage: `radial-gradient(ellipse at 25% 20%, ${palette.colors[0]}33, transparent 60%), radial-gradient(ellipse at 80% 80%, ${palette.colors[1]}2e, transparent 60%)`,
+        }}
+      />
+    )
+  }
+
   return (
     <GrainGradient
       aria-hidden="true"
@@ -61,7 +74,7 @@ export function LoginBackground() {
       intensity={0.15}
       noise={0}
       shape="wave"
-      speed={prefersReducedMotion ? 0 : 1}
+      speed={1}
     />
   )
 }

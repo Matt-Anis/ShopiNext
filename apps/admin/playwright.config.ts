@@ -19,6 +19,9 @@ export default defineConfig({
   },
   use: {
     baseURL: "http://localhost:3001",
+    contextOptions: {
+      reducedMotion: "reduce",
+    },
     trace: "on-first-retry",
   },
   projects: [
