@@ -76,7 +76,7 @@ export function ProductCard({ product }: { product: Product }) {
                 product: cartProduct,
               }}
               testIdSuffix={product.id}
-              className="border-border bg-transparent text-foreground hover:bg-secondary"
+              buttonVariant="outline"
             />
           ) : (
             <Popover>

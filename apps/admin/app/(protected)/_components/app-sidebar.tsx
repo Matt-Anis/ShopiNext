@@ -128,7 +128,7 @@ export function AppSidebar({
           ref={brandButtonRef}
           type="button"
           variant="ghost"
-          className="h-11 w-full min-w-0 justify-start gap-2.5 px-2 text-base font-semibold tracking-tight text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-pressed:bg-sidebar-accent focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+          className="h-11 w-full min-w-0 justify-start gap-2.5 px-2 text-base font-semibold tracking-tight text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-pressed:bg-sidebar-accent focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 dark:hover:bg-sidebar-accent"
           aria-label={isMobile ? "Close ShopiNext navigation" : "Pin ShopiNext sidebar"}
           aria-pressed={isMobile ? undefined : open}
           title={isMobile ? undefined : open ? "Unpin sidebar" : "Pin sidebar"}
